@@ -1,0 +1,1 @@
+const rw=document.getElementById('read-writing');if(rw)rw.addEventListener('click',()=>{const w=document.getElementById('w2');if(w&&w.open)w.close();document.getElementById('writing-archive').scrollIntoView({behavior:'smooth'});});

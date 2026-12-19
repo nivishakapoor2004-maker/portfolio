@@ -1,0 +1,188 @@
+/* refine.css — loaded last. Keeps the digital-scrapbook look, but cleaner:
+   crisp edges, tactile "sticker" buttons that pop on touch, readable text everywhere. */
+
+:root{
+  --wine:#701e36; --wine-deep:#500c20; --cream:#fff5df; --paper:#fff2db;
+  --blush:#f4d4d9; --sage:#d9e5c7; --gold:#efbd69; --ink:#34141b;
+  --edge:2px solid var(--wine);
+  --lift:4px 4px 0 rgba(112,30,54,.28);
+  --lift-hi:8px 9px 0 rgba(112,30,54,.34);
+}
+
+/* ---------- 1. Text that was hard or impossible to read ---------- */
+#contact .contactleft h2,
+#contact .contactleft h3{color:var(--cream)!important;text-shadow:none}
+.poemnote span{color:var(--wine)!important;font-weight:700;opacity:1!important;letter-spacing:.02em}
+.subhead span,.noteindex{color:#6b2a45!important}
+.hint{font:italic 17px/1.5 Georgia;color:#6b2a45;margin:4px 0 14px}
+#contact .hint{color:var(--cream)}
+
+/* ---------- 2. Buttons: sharper corners, sticker shadow, pop on touch ---------- */
+.primary,.secondary,.pad button,#read-writing,
+#contactform button,.filters button{
+  border-radius:2px!important;
+  border:2px solid var(--wine)!important;
+  box-shadow:var(--lift);
+  font:700 16px/1.2 Georgia!important;
+  letter-spacing:.02em;
+  transition:transform .16s cubic-bezier(.2,.9,.3,1.3),box-shadow .16s ease,background .16s ease,color .16s ease;
+  will-change:transform;
+}
+.primary,.pad button,#read-writing,#contactform button{background:var(--wine)!important;color:var(--cream)!important}
+.secondary{background:#f9e5cb!important;color:var(--wine-deep)!important}
+.hero .primary{border-color:#f9e5cb!important}
+#contact .primary{border-color:var(--cream)!important}
+#contact .secondary{border-color:var(--cream)!important;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+.primary:hover,.secondary:hover,.pad button:hover,#read-writing:hover,
+#contactform button:hover,.filters button:hover{
+  transform:translate(-3px,-4px) rotate(-1deg);
+  box-shadow:var(--lift-hi);
+}
+.secondary:hover{background:var(--gold)!important}
+.primary:active,.secondary:active,.pad button:active,#read-writing:active,
+#contactform button:active{
+  transform:translate(2px,3px) rotate(0);
+  box-shadow:1px 1px 0 rgba(112,30,54,.4);
+  transition-duration:.05s;
+}
+button:focus-visible,a:focus-visible,summary:focus-visible,.song:focus-visible{
+  outline:3px solid var(--gold);outline-offset:3px;box-shadow:0 0 0 6px var(--wine);
+}
+
+/* ---------- 3. Navigation ---------- */
+header nav a{transition:transform .16s cubic-bezier(.2,.9,.3,1.3),background .16s,color .16s;border-radius:2px}
+header nav a:hover{transform:translateY(-3px) rotate(-1.5deg);background:rgba(247,229,204,.18)}
+header nav a.active:hover{background:#f7e5cc}
+header .logo{transition:transform .2s}
+header .logo:hover{transform:rotate(-3deg) scale(1.06)}
+
+/* ---------- 4. Cards: crisp paper with tape, lift on touch ---------- */
+.workcard,.projectcard,.paper,.poemnote,.sketchnote{
+  clip-path:none!important;
+  border:var(--edge)!important;
+  border-radius:0!important;
+  box-shadow:var(--lift)!important;
+  transition:transform .2s cubic-bezier(.2,.9,.3,1.3),box-shadow .2s ease;
+}
+.workcard:hover,.projectcard:hover,.poemnote:hover,.sketchnote:hover,.paper:hover{
+  transform:translate(-3px,-6px) rotate(-.6deg)!important;
+  box-shadow:var(--lift-hi)!important;
+}
+.workcard,.projectcard{overflow:visible}
+.workcard>:first-child,.projectcard>img:first-child{border-bottom:var(--edge)}
+/* torn-paper text blocks stay torn, but with a gentler, cleaner edge */
+.torn{
+  clip-path:polygon(0 .8%,10% 0,28% .6%,52% 0,76% .7%,100% 0,99.4% 30%,100% 66%,99.5% 99%,78% 100%,50% 99.3%,24% 100%,0 99.2%,.5% 66%,0 32%)!important;
+}
+.polaroid{transition:transform .22s cubic-bezier(.2,.9,.3,1.3),box-shadow .22s ease}
+.photowall .polaroid:hover,.snapshotsection .polaroid:hover{
+  transform:rotate(0deg) scale(1.09) translateY(-6px)!important;
+  box-shadow:10px 16px 26px rgba(75,36,29,.38);position:relative;z-index:6;
+}
+.chip,.pad .chip{border-radius:2px}
+
+/* ---------- 5. Pop-up windows (dialogs) ---------- */
+dialog{
+  border:var(--edge)!important;border-radius:2px!important;
+  box-shadow:10px 12px 0 rgba(112,30,54,.35);
+}
+dialog[open]{animation:popIn .3s cubic-bezier(.2,.9,.3,1.25)}
+dialog[open]::backdrop{animation:fadeIn .25s ease}
+dialog::backdrop{background:rgba(39,10,23,.78)!important;backdrop-filter:blur(3px)}
+@keyframes popIn{from{opacity:0;transform:translateY(18px) scale(.95) rotate(-.8deg)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.close{
+  width:40px;height:40px;display:grid;place-items:center;border:var(--edge)!important;border-radius:2px;
+  background:var(--cream)!important;color:var(--wine)!important;font:400 26px/1 Georgia;
+  box-shadow:3px 3px 0 rgba(112,30,54,.3);transition:transform .2s,background .15s,color .15s;
+}
+.close:hover{transform:rotate(90deg) scale(1.08);background:var(--wine)!important;color:var(--cream)!important}
+dialog h3{border-bottom:2px dashed rgba(112,30,54,.35);padding-bottom:6px;margin-top:26px}
+
+/* photo inside a work pop-up */
+.dialogphoto{float:right;width:min(210px,38%);margin:6px 0 14px 22px!important;transform:rotate(3deg);background:#fffaf0;padding:8px 8px 20px;box-shadow:4px 6px 0 rgba(112,30,54,.28)}
+.dialogphoto img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;display:block}
+.dialogphoto:before{background:#e8b45faa}
+
+/* ---------- 6. Collapsed content: now obviously tappable ---------- */
+details{
+  padding:0!important;border:var(--edge)!important;border-radius:2px!important;background:#fff4df!important;
+  box-shadow:3px 3px 0 rgba(112,30,54,.22);margin:14px 0;
+}
+details>summary{
+  list-style:none;position:relative;cursor:pointer;padding:13px 52px 13px 16px!important;
+  font-weight:700;color:#54152b;transition:background .15s;
+}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{
+  content:'+';position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  width:28px;height:28px;display:grid;place-items:center;border-radius:2px;
+  background:var(--wine);color:var(--cream);font:700 20px/1 Georgia;transition:transform .2s;
+}
+details[open]>summary::after{content:'–';transform:translateY(-50%) rotate(180deg)}
+details>summary:hover{background:#f9e5cb}
+details[open]>summary{border-bottom:2px dashed rgba(112,30,54,.35)}
+details>:not(summary){margin-left:16px;margin-right:16px}
+details[open]{padding-bottom:14px!important}
+details>.slideviewer,details>.writing-article,details>.articletext{margin-left:16px;margin-right:16px}
+
+/* work-by-account list (Ogilvy) */
+.accounts details{margin:10px 0}
+.accounts summary .count{display:block;font:italic 14px Georgia;color:#6b2a45;font-weight:400;margin-top:2px}
+.worklist{margin:12px 16px 0 16px;padding-left:20px;display:grid;gap:7px}
+.worklist li{line-height:1.45}
+.worklist li::marker{color:var(--wine)}
+.tagcloud{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:9px}
+.tagcloud .chip{background:var(--blush);border:1.5px solid #b78e87;color:#551328;padding:7px 11px;cursor:default;font-size:15px;box-shadow:2px 2px 0 rgba(112,30,54,.18)}
+
+/* ---------- 7. Vinyl player ---------- */
+.song{
+  width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;
+  border:var(--edge)!important;border-radius:2px!important;background:#fff1d9!important;
+  box-shadow:var(--lift);position:relative;overflow:hidden;
+  transition:transform .18s cubic-bezier(.2,.9,.3,1.3),box-shadow .18s,background .2s;
+}
+.song:hover{transform:translate(-3px,-4px) rotate(-.6deg);box-shadow:var(--lift-hi)}
+.song:active{transform:translate(2px,3px);box-shadow:1px 1px 0 rgba(112,30,54,.4)}
+.song strong{font-size:19px}
+.song .record{transition:transform .5s;font-size:20px;color:#edbd70;text-indent:2px}
+.song:hover .record{transform:rotate(90deg)}
+.song .songstate{
+  margin-left:auto;align-self:center;font:700 12px Georgia;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--wine);background:var(--cream);border:1.5px solid var(--wine);padding:5px 8px;white-space:nowrap;
+}
+.song.playing{background:var(--blush)!important;box-shadow:var(--lift-hi)}
+.song.playing .record{animation:spin 2.2s linear infinite;color:var(--cream)}
+.song.playing .songstate{background:var(--wine);color:var(--cream)}
+.song.loading .songstate:after{content:'…'}
+@keyframes spin{to{transform:rotate(360deg)}}
+.songs{margin-top:6px;grid-template-columns:1fr!important;gap:14px!important}
+.song .record{width:64px;height:64px}
+.song .songstate{font-size:11px;padding:5px 7px}
+
+/* ---------- 8. Small-screen comfort ---------- */
+@media(max-width:700px){
+  .dialogphoto{float:none;display:block;margin:10px auto 16px!important;width:min(240px,70%)}
+  .song .songstate{display:none}
+  .primary,.secondary,.pad button{padding:13px 18px}
+  .workcard:hover,.projectcard:hover,.poemnote:hover,.paper:hover{transform:none!important}
+}
+
+/* ---------- 9. Respect "reduce motion" ---------- */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* dialog polish */
+dialog h3{overflow:hidden}
+.close:focus-visible{box-shadow:3px 3px 0 rgba(112,30,54,.3);outline:3px solid var(--gold);outline-offset:2px}
+
+/* keep her face in the Ogilvy card crop */
+.worktop.og img{object-position:center 58%!important}
+
+/* bookshelf: titles must never spill past the book */
+.book strong,.book small{overflow-wrap:anywhere}
+@media(max-width:700px){
+  .shelf .book{width:100%!important;box-sizing:border-box}
+  .shelf{gap:14px}
+}
